@@ -1,0 +1,248 @@
+.panel {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* ---- background layers ------------------------------------------------- */
+
+.bg,
+.stars,
+.imageLayer,
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg {
+  z-index: 0;
+  background: #05060f; /* base; overridden by scene class below */
+}
+
+.imageLayer {
+  z-index: 2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* dark wash: stronger top (under nav) and bottom (under text) for contrast */
+.overlay {
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    var(--overlay-top) 0%,
+    rgba(0, 0, 0, 0.12) 32%,
+    rgba(0, 0, 0, 0.2) 60%,
+    var(--overlay-bottom) 100%
+  );
+}
+
+/* When a real photo is behind the text, darken more + add a centred scrim so
+   the white headline stays legible over bright areas (city lights, Earth). */
+.hasImage .overlay {
+  background: radial-gradient(
+      ellipse 78% 56% at 50% 50%,
+      rgba(0, 0, 0, 0.52),
+      rgba(0, 0, 0, 0.18) 68%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.32) 34%,
+      rgba(0, 0, 0, 0.42) 64%,
+      rgba(0, 0, 0, 0.82) 100%
+    );
+}
+
+/* ---- shared starfield -------------------------------------------------- */
+
+.stars {
+  z-index: 1;
+  opacity: 0.75;
+  background-repeat: no-repeat;
+  background-image: radial-gradient(
+      1px 1px at 10% 18%,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    ),
+    radial-gradient(1px 1px at 24% 62%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 41% 28%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1px 1px at 56% 74%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 69% 22%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 81% 54%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 90% 80%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 33% 90%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 64% 12%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 15% 82%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 48% 48%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 7% 50%, rgba(255, 255, 255, 0.55), transparent);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* ---- per-scene gradients (offline-safe "photography") ------------------ */
+
+.scene-starship {
+  background: radial-gradient(
+      120% 70% at 50% 125%,
+      rgba(130, 190, 255, 0.55),
+      rgba(30, 80, 170, 0.25) 38%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, #02030a 0%, #050a1c 45%, #08122c 100%);
+}
+
+.scene-falcon {
+  background: radial-gradient(
+      38% 80% at 50% 122%,
+      rgba(255, 184, 96, 0.55),
+      rgba(255, 120, 40, 0.18) 30%,
+      transparent 56%
+    ),
+    radial-gradient(
+      80% 50% at 50% 132%,
+      rgba(120, 160, 255, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #04040a 0%, #07060f 60%, #0a0a16 100%);
+}
+
+.scene-dragon {
+  background: radial-gradient(
+      90% 95% at 12% 118%,
+      rgba(70, 150, 255, 0.5),
+      rgba(20, 60, 150, 0.2) 40%,
+      transparent 66%
+    ),
+    radial-gradient(
+      55% 55% at 86% 8%,
+      rgba(120, 90, 210, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #03040c 0%, #050a1e 100%);
+}
+
+.scene-starlink {
+  background: radial-gradient(
+      120% 50% at 50% 132%,
+      rgba(60, 120, 220, 0.42),
+      rgba(20, 50, 120, 0.15) 45%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, #01020a 0%, #03061a 55%, #050b22 100%);
+}
+
+.scene-spaceflight {
+  background: radial-gradient(
+      120% 72% at 50% 124%,
+      rgba(255, 172, 82, 0.62),
+      rgba(255, 110, 60, 0.26) 30%,
+      rgba(120, 60, 120, 0.12) 55%,
+      transparent 74%
+    ),
+    linear-gradient(180deg, #02030c 0%, #0a0a22 45%, #1a1030 100%);
+}
+
+/* ---- content ----------------------------------------------------------- */
+
+.content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  flex: 1;
+}
+
+.alignCenter .content {
+  justify-content: center;
+}
+
+.alignBottom .content {
+  justify-content: flex-end;
+  padding-bottom: clamp(4rem, 12vh, 9rem);
+}
+
+.subtitle {
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--grey-100);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .ctas {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+  }
+}
+
+/* ---- hero scroll cue (signature bouncing chevron) --------------------- */
+
+.scrollCue {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 2.2rem;
+  width: 22px;
+  height: 22px;
+  transform: translateX(-50%);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+.scrollCue::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -7px;
+  border-right: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  transform: rotate(45deg);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-50%) translateY(7px);
+    opacity: 1;
+  }
+}

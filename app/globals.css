@@ -1,0 +1,157 @@
+/* =========================================================================
+   globals.css — design tokens + base layer for the SpaceX-style clone
+   Aesthetic: pure-black canvas, full-bleed scenes, uppercase display type,
+   thin bordered CTAs, generous letter-spacing.
+   ========================================================================= */
+
+:root {
+  /* palette */
+  --black: #000000;
+  --near-black: #0b0b0c;
+  --white: #ffffff;
+  --grey-100: #f4f4f4;
+  --grey-400: #a7a7a7;
+  --grey-600: #6f6f6f;
+  --overlay-top: rgba(0, 0, 0, 0.35);
+  --overlay-bottom: rgba(0, 0, 0, 0.75);
+
+  /* type — SpaceX uses a custom geometric face ("D-DIN"). We approximate with
+     a clean system stack; swap in next/font here to get closer (see README). */
+  --font-display: "Helvetica Neue", "Arial Narrow", Arial, system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+
+  /* metrics */
+  --nav-height: 70px;
+  --maxw: 1400px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* gentle full-page snap, like spacex.com — "proximity" so short sections
+     (subscribe / footer) don't get trapped */
+  scroll-snap-type: y proximity;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+/* ---- shared display / CTA primitives ---------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--grey-100);
+  font-weight: 600;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* SpaceX-style outlined button that fills on hover */
+.btn {
+  --btn-w: 196px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--btn-w);
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.btn:hover {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.btn--solid {
+  background-color: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+
+.btn--solid:hover {
+  background-color: transparent;
+  color: var(--white);
+}
+
+@media (max-width: 600px) {
+  .btn {
+    --btn-w: 100%;
+  }
+}
+
+/* respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
